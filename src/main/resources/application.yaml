@@ -12,6 +12,20 @@ spring:
       hibernate:
         default_batch_fetch_size: 20
 
+  kafka:
+    consumer:
+      group-id: order-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        "[spring.json.value.default.type]": com.inno.orderservice.event.CreatePaymentEvent
+
+app:
+  kafka:
+    topics:
+      create_payment: create_payment
+
 resilience4j:
   circuitbreaker:
     instances:
