@@ -94,6 +94,18 @@ public class OrderService {
         orderRepository.softDeleteById(id, LocalDateTime.now());
     }
 
+    @Transactional
+    public void updateStatusByPayment(Long orderId, OrderStatus newStatus) {
+        Order order = orderRepository.findById(orderId).orElse(null);
+
+        if (order == null || order.getStatus() != OrderStatus.NEW) {
+            return;
+        }
+
+        order.setStatus(newStatus);
+        orderRepository.save(order);
+    }
+
     private OrderResponse toResponseWithUser(Order order, UserInfoResponse user) {
         OrderResponse response = orderMapper.toResponse(order);
         response.setUser(user);
