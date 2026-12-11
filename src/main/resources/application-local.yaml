@@ -10,8 +10,8 @@ application:
   config:
     user-service-url: ${USER_SERVICE_URL:http://localhost:8080}
 
-jwt:
-  secret: ${JWT_SECRET:123456789123456789123456789123456789}
-
 internal:
   api-key: ${INTERNAL_API_KEY:internal-key}
+
+auth:
+  jwks-uri: ${AUTH_JWKS_URI:http://localhost:8081/.well-known/jwks.json}
