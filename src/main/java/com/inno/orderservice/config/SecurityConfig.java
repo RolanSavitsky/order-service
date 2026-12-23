@@ -42,6 +42,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/items").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/items/*").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/items/*").hasRole("ADMIN")
+                        .requestMatchers("/actuator/health/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated())
 
